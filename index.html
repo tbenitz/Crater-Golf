@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102320"><title>Crater Golf — Destroy Your Own Course</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./assets/crest.svg">
+</head>
+<body>
+<canvas id="game" aria-label="Golf course. Drag to aim. Press Space to swing."></canvas>
+<div id="vignette"></div>
+<div id="hud">
+ <header>
+  <button id="brand" title="Crater Golf · Main menu"><img src="./assets/crest.svg" alt="">CRATER<span>GOLF</span></button>
+  <div id="weather" class="glass"><div id="compass"><svg viewBox="0 0 40 40"><path id="windArrow" d="M20 6 30 31 20 26 10 31Z"/></svg></div><div><b id="wind">0</b> <small>MPH</small></div><i></i><span id="sky"></span></div>
+  <nav><button class="glass" id="setup" title="Set up a new round"><span data-icon="flag"></span><strong>New round</strong></button>
+  <button class="glass circle" id="score" title="Scorecard · Tab" data-icon="score"></button>
+  <button class="glass circle" id="audio" title="Sound" data-icon="sound"></button>
+  <button class="glass circle" id="menu" title="Menu · Esc" data-icon="menu"></button></nav>
+ </header>
+ <section id="hole" class="glass"><div class="badge"><small>HOLE</small><b id="number">01</b></div>
+  <div id="details"><strong id="courseName"></strong><div id="par"></div></div>
+ </section>
+ <div id="turn"><b id="whose"></b><span id="stroke"></span><span id="total"></span></div>
+ <button id="map" class="glass" title="View full hole · M"><canvas id="chart" width="360" height="668"></canvas><span data-icon="expand"></span><kbd>M</kbd></button>
+ <div id="pin"><div><span data-icon="flag"></span><b id="remaining"></b><small id="unit">YD</small></div><div id="elev"></div><i></i></div>
+ <div id="toast" role="status"></div>
+ <div id="race"></div>
+ <section id="aimui">
+ <div id="assist"><span data-icon="drag"></span> Drag to aim <i></i> <b id="carry"></b></div>
+ <div id="rack">
+  <div id="kit" class="glass">
+   <button id="club"><span id="stick"></span><div><small>CLUB</small><b id="clubname">Driver</b></div><kbd>Q E</kbd></button>
+   <button id="ball"><span class="orb"></span><div><small>BALL</small><b id="ballname">Crater</b></div><kbd>B</kbd></button>
+  </div>
+  <div id="swingbox" class="glass">
+   <div id="meter"><div><small id="meterlabel">POWER</small><b id="percent"></b></div><div id="bar"><span></span><i></i></div>
+   <input type="range" aria-label="Power" id="power" min="1" max="100" step=".1" value="100"></div>
+   <button class="lime" id="swing"><span id="shotlabel">SWING</span><kbd>SPACE</kbd></button>
+  </div>
+  <div id="tools" class="glass">
+   <button id="spin" title="Loft and spin · R"><span data-icon="spin"></span><b>Shot shape</b><kbd>R</kbd></button>
+   <button id="cam" title="Change camera · C"><span data-icon="camera"></span><b id="view">Camera</b><kbd>C</kbd></button>
+  </div>
+ </div>
+ </section>
+ <section id="playback" class="glass" hidden><div id="readout"></div><button id="advance" class="lime">Skip</button></section>
+ <section id="replaybar" class="glass" hidden>
+  <button id="play" data-icon="play" title="Play / pause"></button><input type="range" id="timeline" aria-label="Replay timeline" min="0" max="1000">
+  <button id="rate">1×</button><button id="compare">Before</button><button id="snap" title="Take screenshot" data-icon="camera"></button><button id="record">Record</button><button id="leaveReplay" data-icon="close" title="Exit replay"></button>
+ </section>
+</div>
+<div id="veil" hidden><section id="panel" class="glass" role="dialog" aria-modal="true" aria-labelledby="heading">
+ <div id="title"><h1 id="heading"></h1><button id="close" class="circle" data-icon="close" aria-label="Close"></button></div>
+ <div id="content"></div><div id="footer"></div>
+</section></div>
+<div id="loading"><img src="./assets/crest.svg" alt=""><b>CRATER<span>GOLF</span></b><small id="loadnote">Preparing the fairway…</small></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
